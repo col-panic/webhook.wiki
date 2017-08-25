@@ -1,5 +1,7 @@
 # Webhook example file transfer
 
+`pass-file-to-command` - specifies a list of entries that will be serialized as a file. This file may be subsequently used in the script.
+
 ## Webhook configuration
 
 <pre>
