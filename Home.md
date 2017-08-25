@@ -1,6 +1,6 @@
 # Webhook example file transfer
 
-`pass-file-to-command` - specifies a list of entries that will be serialized as a file. This file may be subsequently used in the script.
+`pass-file-to-command` - specifies a list of entries that will be serialized as a file. This file may be subsequently used in the script. A `filename` parameter has to be provided. Where the incoming data will be serialized using `filename`. If `command-working-directory` is defined, the file will be stored relative to this location. If the `base64decode` parameter is set to true (default is false), the incoming binary data will be base 64 decoded prior to storing it into the file.
 
 ## Webhook configuration
 
