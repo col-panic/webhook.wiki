@@ -1,5 +1,7 @@
 # Webhook example file transfer
 
+## Webhook configuration
+
 <pre>
 [
   {
@@ -17,4 +19,13 @@
     "include-command-output-in-response": true
   }
 ]
+</pre>
+
+## Sample JSON content
+
+
+## Sample curl script
+<pre>
+#!/bin/bash
+curl -H "Content-Type:application/json" -X POST -d @testRequest.json http://localhost:9000/hooks/test-file-webhook
 </pre>
