@@ -10,7 +10,6 @@
     [
       {
       	"source": "payload",
-      	"name": "binary",
       	"filename": "filenameInHook",
       	"base64decode": true
       }
