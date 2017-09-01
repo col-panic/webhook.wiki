@@ -37,7 +37,8 @@ use then the curl tool to execute a request to the webhook.
 
 <pre>
 #!/bin/bash
-curl -H "Content-Type:application/json" -X POST -d @testRequest.json http://localhost:9000/hooks/test-file-webhook
+curl -H "Content-Type:application/json" -X POST -d @testRequest.json \
+http://localhost:9000/hooks/test-file-webhook
 </pre>
 
 or in a single line, using https://github.com/jpmens/jo to generate the JSON code
