@@ -39,3 +39,7 @@ use then the curl tool to execute a request to the webhook.
 #!/bin/bash
 curl -H "Content-Type:application/json" -X POST -d @testRequest.json http://localhost:9000/hooks/test-file-webhook
 </pre>
+
+## TODO
+
+* What if deleteOnExit is specified, file was however deleted during script handling?
