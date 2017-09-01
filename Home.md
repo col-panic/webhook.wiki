@@ -49,10 +49,4 @@ http://localhost:9000/hooks/test-file-webhook
 
 ## TODO
 
-* What if deleteOnExit is specified, file was however deleted during script handling?
-<pre>
-Sep  1 11:18:30 sbe webhook[6621]: [webhook] 2017/09/01 11:18:30 removing file: /srv/web/download.medelexis.ch/medelexis/binaryFile.zip
-Sep  1 11:18:30 sbe webhook[6621]: [webhook] 2017/09/01 11:18:30 error removing file /srv/web/download.medelexis.ch/medelexis/binaryFile.zip [remove /srv/web/download.medelexis.ch/medelexis/binaryFile.zip: no such file or directory]
-</pre>
-
 * Unit tests
