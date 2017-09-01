@@ -43,3 +43,4 @@ curl -H "Content-Type:application/json" -X POST -d @testRequest.json http://loca
 ## TODO
 
 * What if deleteOnExit is specified, file was however deleted during script handling?
+* Unit tests
