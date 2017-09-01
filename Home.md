@@ -50,3 +50,4 @@ http://localhost:9000/hooks/test-file-webhook
 ## TODO
 
 * Unit tests
+* How to treat concurrent calls? random temporary file name?
