@@ -51,3 +51,4 @@ http://localhost:9000/hooks/test-file-webhook
 
 * Unit tests
 * How to treat concurrent calls? random temporary file name?
+* Provide FILENAMEs via environment variable
