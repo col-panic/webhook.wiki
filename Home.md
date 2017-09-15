@@ -2,7 +2,7 @@
 
 `pass-file-to-command` - specifies a list of entries that will be serialized as a file. 
 
-Incoming data, the source is addressed via https://github.com/adnanh/webhook/wiki/Referencing-Request-Values, will be serialized in a request-temporary-file (otherwise parallel calls of the hook would lead to concurrent overwritings of the file). The filename to be addressed within the subsequent script is provided via an environment variable. Use `envname` to specify the name of the environment variable. If `envname` is not provided `HOOK_` and the name used to reference the request value are used. See below for an example.
+Incoming [data](https://github.com/adnanh/webhook/wiki/Referencing-Request-Values) will be serialized in a request-temporary-file (otherwise parallel calls of the hook would lead to concurrent overwritings of the file). The filename to be addressed within the subsequent script is provided via an environment variable. Use `envname` to specify the name of the environment variable. If `envname` is not provided `HOOK_` and the name used to reference the request value are used. See below for an example.
 
 Defining `command-working-directory` will store the file relative to this location, if not provided, the systems temporary file directory will be used. 
 
