@@ -1,6 +1,12 @@
 # Webhook example file transfer
 
-`pass-file-to-command` - specifies a list of entries that will be serialized as a file. This file may be subsequently used in the script. A `filename` parameter has to be provided. Where the incoming data will be serialized using `filename`. If `command-working-directory` is defined, the file will be stored relative to this location. If the `base64decode` parameter is set to true (default is false), the incoming binary data will be base 64 decoded prior to storing it into the file. Setting `deleteOnExit` to true will remove the corresponding file after the webhook exited (default is false).
+`pass-file-to-command` - specifies a list of entries that will be serialized as a file. 
+
+Incoming data, the source is addressed via https://github.com/adnanh/webhook/wiki/Referencing-Request-Values, will be serialized in a request-temporary-file (otherwise parallel calls of the hook would lead to concurrent overwritings of the file). The filename to be addressed within the subsequent script is provided via an environment variable. Use `envname` to specify the name of the environment variable. If `envname` is not provided `HOOK_` and the name used to reference the request value are used. See below for an example.
+
+Defining `command-working-directory` will store the file relative to this location, if not provided, the systems temporary file directory will be used. 
+
+If `base64decode` is true, the incoming binary data will be base 64 decoded prior to storing it into the file. Setting `deleteOnExit` to true will remove the corresponding file after the webhook exited.
 
 ## Webhook configuration
 
@@ -15,9 +21,10 @@
       {
       	"source": "payload",
  	"name": "binary",
-      	"filename": "filenameOnWebhookHost",
-      	"base64decode": true,
-        "deleteOnExit": true
+      	"envname": "ENV_VARIABLE", // to use $ENV_VARIABLE in execute-command
+                                   // if not defined, $HOOK_BINARY will be provided
+      	"base64decode": true,      // defaults to false
+        "deleteOnExit": true       // defaults to false
       }
     ],
     "include-command-output-in-response": true
@@ -50,5 +57,3 @@ http://localhost:9000/hooks/test-file-webhook
 ## TODO
 
 * Unit tests
-* How to treat concurrent calls? random temporary file name?
-* Provide FILENAMEs via environment variable
